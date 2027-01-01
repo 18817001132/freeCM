@@ -14,7 +14,7 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: 82.47.179.17
+  servername: ''
 - name: 🇬🇷 GR 02 - xiaohe
   type: vmess
   server: 82.47.179.17
@@ -25,7 +25,19 @@ proxies:
   udp: true
   tls: true
   skip-cert-verify: true
-  servername: ''
+  servername: 82.47.179.17
+- name: 🇬🇷 GR 03 - xiaohe
+  type: vless
+  server: 217.12.194.226
+  port: 443
+  uuid: b8cff836-8a21-4b72-a77d-231c8678c711
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  reality-opts:
+    public-key: oOp4xgD1R9MGm17qYp4XIHiq1dAfTaknr39UvhOv8Gc
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
 proxy-groups:
 - name: PROXIES
   type: select
@@ -33,6 +45,7 @@ proxy-groups:
   - AUTO
   - 🇬🇷 GR 01 - xiaohe
   - 🇬🇷 GR 02 - xiaohe
+  - 🇬🇷 GR 03 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.google.com/generate_204
@@ -40,5 +53,6 @@ proxy-groups:
   proxies:
   - 🇬🇷 GR 01 - xiaohe
   - 🇬🇷 GR 02 - xiaohe
+  - 🇬🇷 GR 03 - xiaohe
 rules:
 - MATCH,PROXIES
